@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestor web de partits amistosos">
+    <title>Gestor de Partit Amistós - Club Deportiu</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <h1>⚽ Gestor de Partit Amistós</h1>
+        <p>Club Deportiu</p>
+    </header>
+
+    <main>
+        <!-- Secció del Marcador -->
+        <section id="seccionMarcador" aria-labelledby="tituloMarcador">
+            <h2 id="tituloMarcador">Marcador en Directe</h2>
+            
+            <div class="marcador-contenedor">
+                <div class="equipo local">
+                    <h3>Equip Local</h3>
+                    <div id="golesLocal" class="marcador-numero" aria-live="polite" aria-atomic="true">0</div>
+                </div>
+
+                <div class="vs">
+                    <span class="vs-texto">VS</span>
+                </div>
+
+                <div class="equipo visitante">
+                    <h3>Equip Visitant</h3>
+                    <div id="golesVisitante" class="marcador-numero" aria-live="polite" aria-atomic="true">0</div>
+                </div>
+            </div>
+
+            <button id="btnReset" class="btn-reset" aria-label="Reiniciar marcador">
+                🔄 Reiniciar marcador
+            </button>
+
+            <div id="mensaje" class="mensaje-estado" aria-live="polite" aria-atomic="true">
+                El partit encara no ha començat
+            </div>
+        </section>
+
+        <!-- Secció de Gestió de Jugadors -->
+        <section id="seccionJugadores" aria-labelledby="tituloJugadores">
+            <h2 id="tituloJugadores">Gestió de Jugadors</h2>
+            
+            <form id="formJugador" aria-labelledby="tituloJugadores">
+                <div class="form-group">
+                    <label for="nombreJugador">Nom del jugador:</label>
+                    <input 
+                        type="text" 
+                        id="nombreJugador" 
+                        name="nombreJugador" 
+                        placeholder="Introdueix el nom del jugador" 
+                        required
+                        aria-required="true"
+                    >
+                </div>
+                <button type="submit" class="btn-anadir" aria-label="Afegir jugador">
+                    ➕ Afegir jugador
+                </button>
+            </form>
+
+            <div id="feedback" class="feedback" role="alert" aria-live="assertive"></div>
+
+            <div class="lista-contenedor">
+                <h3>Jugadors inscrits</h3>
+                <ul id="listaJugadores" class="lista-jugadores" aria-live="polite">
+                </ul>
+                <div id="mensajeVacio" class="mensaje-vacio" aria-live="polite">
+                    No hi ha jugadors inscrits
+                </div>
+            </div>
+        </section>
+
+        <!-- Secció de Registre de Gols -->
+        <section id="seccionRegistro" aria-labelledby="tituloRegistro">
+            <h2 id="tituloRegistro">📊 Registrar Gol</h2>
+            
+            <form id="formGol" aria-labelledby="tituloRegistro">
+                <div class="form-group">
+                    <label for="equipoGol">Equip que marca:</label>
+                    <select id="equipoGol" name="equipoGol" required aria-required="true">
+                        <option value="">Selecciona un equip</option>
+                        <option value="local">Equip Local</option>
+                        <option value="visitante">Equip Visitant</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="jugadorGol">Jugador que marca:</label>
+                    <select id="jugadorGol" name="jugadorGol" disabled required aria-required="true">
+                        <option value="">Selecciona un jugador</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="minutoGol">Minut del gol:</label>
+                    <input 
+                        type="number" 
+                        id="minutoGol" 
+                        name="minutoGol" 
+                        min="1" 
+                        max="120" 
+                        placeholder="Ex: 45" 
+                        required
+                        aria-required="true"
+                    >
+                </div>
+
+                <button type="submit" class="btn-registrar" aria-label="Registrar gol">
+                    📝 Registrar gol
+                </button>
+            </form>
+
+            <div class="registro-contenedor">
+                <h3>Historial de gols</h3>
+                <div id="listaGoles" class="lista-goles" aria-live="polite">
+                </div>
+                <div id="mensajeSinGoles" class="mensaje-vacio" aria-live="polite">
+                    Encara no s'ha registrat cap gol
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Club Deportiu - Gestor de Partit Amistós</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
